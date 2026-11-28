@@ -69,8 +69,11 @@
   .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
   .worksrow { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
   .worksrow .lbl { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted-2); }
-  .chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid var(--teal-deep); border-radius:10px; background:rgba(0,146,143,0.08); color:var(--text); font-weight:600; font-size:14px; }
+  .chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid var(--teal-deep); border-radius:10px; background:rgba(0,146,143,0.08); color:var(--text); font-weight:600; font-size:14px; transition:border-color .2s, background .2s, transform .2s var(--ease); }
+  a.chip:hover { color:var(--text); border-color:var(--teal); background:rgba(0,146,143,0.16); transform:translateY(-1px); }
   .chip svg { color:var(--teal-2); }
+  .chip .arr { color:var(--muted-2); margin-left:2px; }
+  a.chip:hover .arr { color:var(--teal-2); }
   .browser { margin-top: 56px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); background: var(--bg-2); box-shadow: 0 44px 130px -44px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 146, 143, 0.1); position: relative; }
   .browser::after { content:''; position:absolute; inset:-1px; border-radius:var(--radius); padding:1px; background:linear-gradient(120deg, rgba(0,146,143,0.5), transparent 40%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
   .browser-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg-3); border-bottom: 1px solid var(--line); }
@@ -167,8 +170,8 @@
     </div>
     <div class="worksrow">
       <span class="lbl">Works with</span>
-      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> OpenTAK Server</span>
-      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> FT-TAK</span>
+      <a class="chip" href="https://opentakserver.io/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> OpenTAK Server <span class="arr">&rarr;</span></a>
+      <a class="chip" href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> FT-TAK <span class="arr">&rarr;</span></a>
     </div>
     <div class="browser reveal">
       <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">https://portal.yourdomain.net</span></div>
@@ -194,8 +197,8 @@
     <h2>One portal, two TAK servers.</h2>
     <p class="lede">The portal authenticates against your TAK server and provisions users, certificates, groups and Meshtastic configs through its API — so admins in the server are admins in the portal. Point it at either backend.</p>
     <div class="feature-grid" style="grid-template-columns:repeat(2,1fr);">
-      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>OpenTAK Server</h3><p>The original integration — the portal was built against OTS's auth and admin model and tracks its API contract (login/session, users, certificates, EUDs, groups, Meshtastic QR).</p></div>
-      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>FT-TAK</h3><p>FT-TAK ships the same portal-facing API contract, so self-service registration, approval emails and QR one-time-token enrollment all run against FT-TAK out of the box.</p></div>
+      <a class="card reveal" href="https://opentakserver.io/" target="_blank" rel="noopener" style="display:block;color:inherit;"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>OpenTAK Server <span style="color:var(--teal-bright);font-size:15px;">&rarr;</span></h3><p>The original integration — the portal was built against OTS's auth and admin model and tracks its API contract (login/session, users, certificates, EUDs, groups, Meshtastic QR).</p></a>
+      <a class="card reveal" href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener" style="display:block;color:inherit;"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>FT-TAK <span style="color:var(--teal-bright);font-size:15px;">&rarr;</span></h3><p>FT-TAK ships the same portal-facing API contract, so self-service registration, approval emails and QR one-time-token enrollment all run against FT-TAK out of the box.</p></a>
     </div>
   </div>
 </section>
@@ -297,6 +300,7 @@ JWT_SECRET_KEY=<span class="s">change-me</span></pre>
       <p>Open source, self-hosted, and compatible with both OpenTAK Server and FT-TAK. Stand it up and start onboarding in minutes.</p>
       <div class="hero-cta" style="justify-content:center;margin:0;">
         <a class="btn btn-primary" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn-ghost" href="https://opentakserver.io/" target="_blank" rel="noopener">Pairs with OpenTAK Server &rarr;</a>
         <a class="btn btn-ghost" href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener">Pairs with FT-TAK &rarr;</a>
       </div>
     </div>
@@ -312,7 +316,7 @@ JWT_SECRET_KEY=<span class="s">change-me</span></pre>
     <div class="cols">
       <div><h5>Project</h5><a href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener">GitHub repository</a><a href="https://github.com/mattronix/opentak-onboarding-portal#installation" target="_blank" rel="noopener">Installation</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/README_API.md" target="_blank" rel="noopener">API reference</a></div>
       <div><h5>Docs</h5><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/SETTINGS.md" target="_blank" rel="noopener">Settings</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/DOCKER.md" target="_blank" rel="noopener">Docker setup</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/NGINX_PROXY.md" target="_blank" rel="noopener">Nginx proxy</a></div>
-      <div><h5>TAK servers</h5><a href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener">FT-TAK</a><a href="https://github.com/mattronix/FT-TAK" target="_blank" rel="noopener">FT-TAK on GitHub</a></div>
+      <div><h5>TAK servers</h5><a href="https://opentakserver.io/" target="_blank" rel="noopener">OpenTAK Server</a><a href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener">FT-TAK</a><a href="https://github.com/mattronix/FT-TAK" target="_blank" rel="noopener">FT-TAK on GitHub</a></div>
     </div>
     <div class="legal">The OpenTAK Onboarding Portal is independent software compatible with OpenTAK Server and FT-TAK. ATAK and TAK are projects of the TAK Product Center; this project is not affiliated with or endorsed by the TAK Product Center or the U.S. Government.</div>
   </div>
