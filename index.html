@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenTAK Onboarding Portal — self-service TAK device onboarding</title>
+<meta name="description" content="An open-source self-service onboarding portal for TAK. Secure registration links, QR device enrollment, Meshtastic config and data packages — compatible with OpenTAK Server and FT-TAK." />
+<meta property="og:title" content="OpenTAK Onboarding Portal" />
+<meta property="og:description" content="Self-service TAK onboarding: secure registration links, QR enrollment, Meshtastic & data packages. Works with OpenTAK Server and FT-TAK." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/home.png" />
+<meta name="theme-color" content="#071210" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071210'/%3E%3Cpath d='M16 6 L26 24 L6 24 Z' fill='none' stroke='%2300928f' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='18' r='3.2' fill='%2300928f'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #071210; --bg-2: #0b1a18; --bg-3: #0f2421; --line: #15302c; --line-2: #1f453f;
+    --text: #e9f3f1; --muted: #8faba6; --muted-2: #5f7d78;
+    --teal: #00928f; --teal-bright: #1fc1b9; --teal-2: #3fd9d0; --teal-deep: #00726f;
+    --amber: #f5b547; --radius: 14px; --maxw: 1200px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } }
+  body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3 { font-family: 'Bitter', Georgia, serif; font-weight: 600; line-height: 1.14; letter-spacing: -0.01em; }
+  a { color: var(--teal-bright); text-decoration: none; } a:hover { color: var(--teal-2); }
+  code, kbd, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:9px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal-bright); margin: 0 0 14px; }
+  .eyebrow::before { content:''; width:22px; height:2px; background:linear-gradient(90deg,var(--teal),transparent); }
+  .section { padding: 100px 0; position: relative; }
+  .section h2 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 16px; }
+  .section .lede { color: var(--muted); font-size: 18px; max-width: 660px; margin: 0 0 52px; }
+  header.nav { position: sticky; top: 0; z-index: 50; background: rgba(7,18,16,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color 0.3s var(--ease); }
+  header.nav.scrolled { border-bottom-color: var(--line); }
+  .nav-inner { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: 'Bitter', serif; font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: 0.01em; }
+  .brand:hover { color: var(--text); } .brand .tk { color: var(--teal-bright); }
+  .nav-links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 15px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links .ghl { display: inline-flex; align-items: center; gap: 7px; }
+  @media (max-width: 920px) { .nav-links a:not(.btn):not(.ghl) { display: none; } }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent; cursor: pointer; transition: all 0.2s var(--ease); font-family: inherit; white-space: nowrap; }
+  .btn-primary { background: var(--teal); color: #042220; box-shadow: 0 0 0 1px rgba(0,146,143,0.5); }
+  .btn-primary:hover { background: var(--teal-bright); color: #042220; transform: translateY(-1px); box-shadow: 0 10px 30px -8px rgba(0, 146, 143, 0.7); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal-bright); background: rgba(0, 146, 143, 0.08); }
+  .btn-sm { padding: 8px 15px; font-size: 14px; }
+  .hero { padding: 84px 0 48px; position: relative; overflow: hidden; }
+  .hero-fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero-fx::before { content:''; position:absolute; inset:0; background: radial-gradient(900px 560px at 74% -6%, rgba(0,146,143,0.22), transparent 60%), radial-gradient(760px 520px at 4% 10%, rgba(0,146,143,0.12), transparent 62%); }
+  .radar { position:absolute; top:-180px; right:-160px; width:720px; height:720px; opacity:0.5; }
+  .radar .ring { fill:none; stroke:var(--line-2); stroke-width:1; }
+  .radar .sweep { transform-origin:360px 360px; animation: sweep 9s linear infinite; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .radar .node { fill:var(--teal); animation: ping 3.2s ease-out infinite; }
+  @keyframes ping { 0%,70%{ opacity:0.9; r:3; } 100%{ opacity:0; r:11; } }
+  .grid-bg { position: absolute; inset: 0; z-index: -1; opacity: 0.45; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 28%, transparent 76%); -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 28%, transparent 76%); }
+  .hero-tag { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 26px; padding: 6px 15px 6px 11px; border: 1px solid var(--teal-deep); border-radius: 100px; font-size: 13px; color: var(--teal-bright); background: rgba(0, 146, 143, 0.1); }
+  .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-2); box-shadow: 0 0 0 3px rgba(0, 146, 143, 0.25); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(0, 146, 143, 0); } }
+  .hero h1 { font-size: clamp(36px, 6vw, 66px); font-weight: 700; margin: 0 0 22px; max-width: 16ch; }
+  .hero h1 .grad { background: linear-gradient(110deg, var(--teal) 8%, var(--teal-2) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 62ch; margin: 0 0 34px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+  .worksrow { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .worksrow .lbl { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted-2); }
+  .chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid var(--teal-deep); border-radius:10px; background:rgba(0,146,143,0.08); color:var(--text); font-weight:600; font-size:14px; }
+  .chip svg { color:var(--teal-2); }
+  .browser { margin-top: 56px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); background: var(--bg-2); box-shadow: 0 44px 130px -44px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 146, 143, 0.1); position: relative; }
+  .browser::after { content:''; position:absolute; inset:-1px; border-radius:var(--radius); padding:1px; background:linear-gradient(120deg, rgba(0,146,143,0.5), transparent 40%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+  .browser-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg-3); border-bottom: 1px solid var(--line); }
+  .browser-bar .dots { display: flex; gap: 7px; } .browser-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #1d433d; display: block; }
+  .browser-bar .url { margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--teal-bright); background: var(--bg); padding: 5px 14px; border-radius: 7px; border: 1px solid var(--line); flex: 1; max-width: 420px; }
+  .browser img { display: block; width: 100%; height: auto; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .metric { background: var(--bg-2); padding: 28px 24px; text-align: center; transition: background .25s; } .metric:hover { background: var(--bg-3); }
+  .metric .n { font-family: 'Bitter', serif; font-size: 36px; font-weight: 700; color: var(--text); line-height: 1; } .metric .n .u { color: var(--teal-bright); }
+  .metric .l { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  .flow { position:relative; border:1px solid var(--line); border-radius:20px; background:linear-gradient(180deg,var(--bg-2),var(--bg)); padding:40px 28px; }
+  .flow svg { width:100%; height:auto; display:block; }
+  .flow .fl-line { stroke:var(--teal-deep); stroke-width:2; fill:none; stroke-dasharray:6 7; animation: dash 1.1s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset:-26; } }
+  .flow .fl-box { fill:var(--bg-3); stroke:var(--line-2); } .flow .fl-core { fill:rgba(0,146,143,0.14); stroke:var(--teal); }
+  .flow .fl-t { fill:var(--text); font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:14px; }
+  .flow .fl-s { fill:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; }
+  .flow .fl-ct { fill:var(--teal-bright); font-family:'Bitter',serif; font-weight:700; }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 920px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .feature-grid { grid-template-columns: 1fr; } }
+  .card { position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; overflow: hidden; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--teal),transparent 70%); opacity:0; transition:opacity .25s; }
+  .card:hover { border-color: var(--teal-deep); transform: translateY(-4px); box-shadow: 0 18px 50px -24px rgba(0,146,143,0.5); } .card:hover::before { opacity:1; }
+  .card .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(0,146,143,0.22), rgba(0,146,143,0.06)); border: 1px solid rgba(0, 146, 143, 0.35); margin-bottom: 18px; color: var(--teal-2); }
+  .card h3 { font-size: 18px; margin: 0 0 8px; color: var(--text); } .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .showcase.rev { direction: rtl; } .showcase.rev > * { direction: ltr; }
+  @media (max-width: 880px) { .showcase { grid-template-columns: 1fr; } .showcase.rev { direction: ltr; } }
+  .showcase .txt h3 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 14px; } .showcase .txt p { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
+  .shot { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 34px 90px -44px rgba(0,0,0,0.9); } .shot img { display: block; width: 100%; height: auto; }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+  .ticks li { display: flex; gap: 11px; align-items: flex-start; color: var(--text); font-size: 15.5px; } .ticks li svg { flex-shrink: 0; margin-top: 4px; color: var(--teal-2); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 880px) { .gallery { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 560px) { .gallery { grid-template-columns: 1fr; } }
+  .gshot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); transition: border-color 0.25s, transform 0.25s var(--ease), box-shadow .25s; }
+  .gshot:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 16px 44px -22px rgba(0,146,143,0.5); } .gshot img { display: block; width: 100%; height: auto; }
+  .gshot .cap { padding: 13px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); } .gshot .cap b { color: var(--text); font-weight: 600; display: block; font-family: 'Bitter', serif; }
+  .code { background: #04100e; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px rgba(0,146,143,0.08); }
+  .code-head { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-bottom: 1px solid var(--line); color: var(--muted-2); font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+  .code-head .dots { display: flex; gap: 6px; margin-right: 6px; } .code-head .dots i { width: 10px; height: 10px; border-radius: 50%; background: #1d433d; }
+  pre { margin: 0; padding: 22px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.75; }
+  pre .c { color: var(--muted-2); } pre .p { color: var(--teal-2); } pre .s { color: var(--amber); } pre .k { color: var(--teal-bright); }
+  .cta-band { text-align: center; border: 1px solid var(--teal-deep); border-radius: 22px; padding: 68px 32px; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(0,146,143,0.1), var(--bg)); }
+  .cta-band::before { content: ''; position: absolute; inset: 0; z-index: 0; background: radial-gradient(640px 320px at 50% -24%, rgba(0, 146, 143, 0.3), transparent 70%); }
+  .cta-band > * { position: relative; z-index: 1; } .cta-band h2 { font-size: clamp(28px, 4.5vw, 46px); margin: 0 0 16px; } .cta-band p { color: var(--muted); font-size: 18px; max-width: 54ch; margin: 0 auto 32px; }
+  footer { border-top: 1px solid var(--line); padding: 52px 0 40px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-start; } .foot .cols { display: flex; gap: 60px; flex-wrap: wrap; }
+  .foot h5 { font-family: 'Bitter', serif; font-size: 14px; color: var(--text); margin: 0 0 14px; letter-spacing: 0.04em; }
+  .foot a { display: block; color: var(--muted); font-size: 14.5px; margin-bottom: 9px; } .foot a:hover { color: var(--teal-bright); }
+  .foot .legal { font-size: 13px; color: var(--muted-2); margin-top: 28px; width: 100%; border-top: 1px solid var(--line); padding-top: 24px; }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); } .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="OpenTAK Onboarding Portal home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0b1a18" stroke="#15302c"/><path d="M16 6 L26 24 L6 24 Z" fill="none" stroke="#00928f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="3" fill="#00928f"/></svg>
+      OpenTAK <span class="tk">Portal</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#compat">Compatibility</a>
+      <a href="#flow">How it works</a>
+      <a href="#screens">Screens</a>
+      <a href="#start">Install</a>
+      <a class="btn btn-ghost btn-sm ghl" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="hero-fx">
+    <div class="grid-bg"></div>
+    <svg class="radar" viewBox="0 0 720 720" aria-hidden="true">
+      <circle class="ring" cx="360" cy="360" r="120"/><circle class="ring" cx="360" cy="360" r="210"/><circle class="ring" cx="360" cy="360" r="300"/>
+      <line class="ring" x1="60" y1="360" x2="660" y2="360"/><line class="ring" x1="360" y1="60" x2="360" y2="660"/>
+      <g class="sweep"><path d="M360 360 L360 60 A300 300 0 0 1 620 210 Z" fill="url(#sw)"/></g>
+      <defs><radialGradient id="sw" cx="360" cy="360" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00928f" stop-opacity="0.28"/><stop offset="1" stop-color="#00928f" stop-opacity="0"/></radialGradient></defs>
+      <circle class="node" cx="470" cy="250" r="3"/><circle class="node" cx="280" cy="300" r="3" style="animation-delay:1s"/><circle class="node" cx="440" cy="470" r="3" style="animation-delay:2s"/><circle class="node" cx="250" cy="470" r="3" style="animation-delay:0.5s"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-tag"><span class="dot"></span> Open source · self-hosted · React + Flask</div>
+    <h1>Onboard your TAK fleet, <span class="grad">without the manual cert dance.</span></h1>
+    <p class="sub">The OpenTAK Onboarding Portal is a self-service front door to your TAK server. Operators register through a secure link, enroll their device by QR, pick a callsign and pull their data package — while admins approve, expire and clean up accounts from one console. Works with <strong>OpenTAK Server</strong> and <strong>FT-TAK</strong>.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+      <a class="btn btn-ghost" href="#start">One-line install &rarr;</a>
+    </div>
+    <div class="worksrow">
+      <span class="lbl">Works with</span>
+      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> OpenTAK Server</span>
+      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> FT-TAK</span>
+    </div>
+    <div class="browser reveal">
+      <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">https://portal.yourdomain.net</span></div>
+      <img src="assets/home.png" width="1500" height="844" alt="OpenTAK Onboarding Portal home screen" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px;">
+  <div class="wrap">
+    <div class="metrics reveal">
+      <div class="metric"><div class="n">2</div><div class="l">TAK servers — OpenTAK &amp; FT-TAK</div></div>
+      <div class="metric"><div class="n">47</div><div class="l">REST API endpoints + Swagger</div></div>
+      <div class="metric"><div class="n">1</div><div class="l">line to install (native or Docker)</div></div>
+      <div class="metric"><div class="n">0</div><div class="l">manual cert steps for operators</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compat" style="padding-top:10px;">
+  <div class="wrap">
+    <p class="eyebrow">Compatibility</p>
+    <h2>One portal, two TAK servers.</h2>
+    <p class="lede">The portal authenticates against your TAK server and provisions users, certificates, groups and Meshtastic configs through its API — so admins in the server are admins in the portal. Point it at either backend.</p>
+    <div class="feature-grid" style="grid-template-columns:repeat(2,1fr);">
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>OpenTAK Server</h3><p>The original integration — the portal was built against OTS's auth and admin model and tracks its API contract (login/session, users, certificates, EUDs, groups, Meshtastic QR).</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>FT-TAK</h3><p>FT-TAK ships the same portal-facing API contract, so self-service registration, approval emails and QR one-time-token enrollment all run against FT-TAK out of the box.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flow" style="padding-top:20px;">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From a registration link to an enrolled device.</h2>
+    <p class="lede">Operators never touch a certificate by hand — the portal drives the whole flow against your TAK server.</p>
+    <div class="flow reveal">
+      <svg viewBox="0 0 960 300" role="img" aria-label="Flow: operator opens a secure registration link, the portal creates the account and approval, provisions against OpenTAK or FT-TAK, and the device enrolls by QR.">
+        <path class="fl-line" d="M250 80 C330 80 330 150 410 150"/>
+        <path class="fl-line" d="M250 150 H410"/>
+        <path class="fl-line" d="M250 220 C330 220 330 150 410 150"/>
+        <path class="fl-line" d="M550 150 C630 150 630 110 710 110"/>
+        <path class="fl-line" d="M550 150 C630 150 630 200 710 200"/>
+        <g><rect class="fl-box" x="40" y="54" width="210" height="52" rx="10"/><text class="fl-t" x="68" y="78">Secure link</text><text class="fl-s" x="68" y="94">max uses · expiry</text></g>
+        <g><rect class="fl-box" x="40" y="124" width="210" height="52" rx="10"/><text class="fl-t" x="68" y="148">Self-registration</text><text class="fl-s" x="68" y="164">callsign · email</text></g>
+        <g><rect class="fl-box" x="40" y="194" width="210" height="52" rx="10"/><text class="fl-t" x="68" y="218">Admin approval</text><text class="fl-s" x="68" y="234">email notify</text></g>
+        <rect class="fl-core" x="410" y="104" width="140" height="92" rx="14"/>
+        <text class="fl-ct" x="480" y="140" text-anchor="middle" font-size="17">Portal</text>
+        <text class="fl-s" x="480" y="160" text-anchor="middle">provision</text>
+        <text class="fl-s" x="480" y="176" text-anchor="middle">+ RBAC</text>
+        <g><rect class="fl-box" x="710" y="84" width="210" height="52" rx="10"/><text class="fl-t" x="738" y="108">OpenTAK / FT-TAK</text><text class="fl-s" x="738" y="124">cert · groups · Meshtastic</text></g>
+        <g><rect class="fl-box" x="710" y="174" width="210" height="52" rx="10"/><text class="fl-t" x="738" y="198">Device enrolled</text><text class="fl-s" x="738" y="214">QR · data package</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" style="padding-top:20px;">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2>Everything onboarding needs — self-service and governed.</h2>
+    <p class="lede">A modern React SPA on a 47-endpoint REST API, with the controls admins actually need to run a fleet.</p>
+    <div class="feature-grid">
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>Secure registration links</h3><p>Invite by link with max-use limits, expiry and email notifications. Operators self-register without an admin minting every account by hand.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Temporary access &amp; auto-cleanup</h3><p>Issue time-boxed accounts for exercises or visitors; expired users and links are cleaned up automatically, so access never lingers.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></div><h3>QR device enrollment</h3><p>Operators enroll ATAK by scanning a QR one-time token — no manual certificate import, no copy-pasted config.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg></div><h3>Meshtastic QR &amp; radio config</h3><p>Display Meshtastic channel QR codes and push radio configuration, scoped by role alongside everything else.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div><h3>Data packages &amp; callsign</h3><p>Automatically configure the operator's callsign into their data package, and govern which packages each role can pull.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Role-based access control</h3><p>RBAC over data packages and Meshtastic configs. Admins in your TAK server are admins in the portal — one source of truth.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></div><h3>TAK Update Server manager</h3><p>Generate and manage an ATAK update server so devices pull app and plugin APK updates through the same portal.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Email &amp; password flows</h3><p>New-registration notifications, approval emails, link expiry notices and self-service forgot-password reset, all over SMTP.</p></div>
+      <div class="card reveal"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M9 12h6M12 9v6"/></svg></div><h3>REST API + Swagger</h3><p>47 documented endpoints behind the SPA — automate onboarding, integrate with your own tooling, or drive it headless.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screens" style="padding-top:20px;">
+  <div class="wrap">
+    <p class="eyebrow">Screens</p>
+    <h2>Clean for operators, powerful for admins.</h2>
+    <p class="lede">A friendly self-service front end, backed by an admin console that governs registrations, roles, data packages and onboarding content.</p>
+    <div class="showcase" style="margin-bottom:28px;">
+      <div class="txt">
+        <h3>Self-service registration</h3>
+        <p>Operators open a secure link, enter their details and callsign, and receive QR enrollment plus their data package — the portal handles the certificate and group assignment against your TAK server.</p>
+        <ul class="ticks">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Secure links with max uses and expiry</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> QR one-time-token device enrollment</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Forgot-password reset over email</li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="assets/registration.png" width="1500" height="844" alt="Portal registration screen" loading="lazy" /></div>
+    </div>
+    <div class="gallery">
+      <div class="gshot reveal"><img src="assets/home.png" width="1500" height="844" alt="Portal home" loading="lazy" /><div class="cap"><b>Home</b>Operator self-service landing</div></div>
+      <div class="gshot reveal"><img src="assets/admin.png" width="1500" height="844" alt="Portal admin console" loading="lazy" /><div class="cap"><b>Admin console</b>Users, roles, registrations &amp; packages</div></div>
+      <div class="gshot reveal"><img src="assets/editor_onboarding.png" width="1500" height="844" alt="Onboarding content editor" loading="lazy" /><div class="cap"><b>Onboarding editor</b>Tailor the registration experience</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start" style="padding-top:20px;">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>Up in one line.</h2>
+    <p class="lede">Native Ubuntu or Docker — pick one, point it at your TAK server, and the portal is live.</p>
+    <div class="code reveal">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span> bash — OpenTAK Onboarding Portal</div>
+<pre><span class="c"># Docker (automatic one-line installer)</span>
+<span class="p">apt-get</span> install sudo curl -y
+<span class="p">curl</span> -s https://raw.githubusercontent.com/mattronix/opentak-onboarding-portal/main/scripts/installers/ubuntu-installer.sh <span class="k">|</span> <span class="p">sudo</span> bash
+
+<span class="c"># then point the portal at your TAK server in .env</span>
+OTS_URL=<span class="s">https://your-tak-server</span>   <span class="c"># OpenTAK Server or FT-TAK</span>
+OTS_USERNAME=<span class="s">admin</span>
+JWT_SECRET_KEY=<span class="s">change-me</span></pre>
+    </div>
+    <p style="color:var(--muted-2);font-size:14.5px;margin-top:16px;">Prefer no Docker? There's a native Ubuntu installer too — see the <a href="https://github.com/mattronix/opentak-onboarding-portal#installation" target="_blank" rel="noopener">installation guide</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Give your operators a front door.</h2>
+      <p>Open source, self-hosted, and compatible with both OpenTAK Server and FT-TAK. Stand it up and start onboarding in minutes.</p>
+      <div class="hero-cta" style="justify-content:center;margin:0;">
+        <a class="btn btn-primary" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn-ghost" href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener">Pairs with FT-TAK &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#top" class="brand" style="margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0b1a18" stroke="#15302c"/><path d="M16 6 L26 24 L6 24 Z" fill="none" stroke="#00928f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="3" fill="#00928f"/></svg>OpenTAK <span class="tk">Portal</span></a>
+      <p style="max-width:36ch;font-size:14.5px;margin:0;">Open-source self-service onboarding for TAK — compatible with OpenTAK Server and FT-TAK.</p>
+    </div>
+    <div class="cols">
+      <div><h5>Project</h5><a href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener">GitHub repository</a><a href="https://github.com/mattronix/opentak-onboarding-portal#installation" target="_blank" rel="noopener">Installation</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/README_API.md" target="_blank" rel="noopener">API reference</a></div>
+      <div><h5>Docs</h5><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/SETTINGS.md" target="_blank" rel="noopener">Settings</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/DOCKER.md" target="_blank" rel="noopener">Docker setup</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/NGINX_PROXY.md" target="_blank" rel="noopener">Nginx proxy</a></div>
+      <div><h5>TAK servers</h5><a href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener">FT-TAK</a><a href="https://github.com/mattronix/FT-TAK" target="_blank" rel="noopener">FT-TAK on GitHub</a></div>
+    </div>
+    <div class="legal">The OpenTAK Onboarding Portal is independent software compatible with OpenTAK Server and FT-TAK. ATAK and TAK are projects of the TAK Product Center; this project is not affiliated with or endorsed by the TAK Product Center or the U.S. Government.</div>
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
+</script>
+</body>
+</html>
