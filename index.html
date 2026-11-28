@@ -19,6 +19,7 @@
     --bg: #071210; --bg-2: #0b1a18; --bg-3: #0f2421; --line: #15302c; --line-2: #1f453f;
     --text: #e9f3f1; --muted: #8faba6; --muted-2: #5f7d78;
     --teal: #00928f; --teal-bright: #1fc1b9; --teal-2: #3fd9d0; --teal-deep: #00726f;
+    --sky: #38bdf8; --sky-deep: #0e7490;
     --amber: #f5b547; --radius: 14px; --maxw: 1200px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   * { box-sizing: border-box; }
@@ -64,7 +65,16 @@
   .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-2); box-shadow: 0 0 0 3px rgba(0, 146, 143, 0.25); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(0, 146, 143, 0); } }
   .hero h1 { font-size: clamp(36px, 6vw, 66px); font-weight: 700; margin: 0 0 22px; max-width: 16ch; }
-  .hero h1 .grad { background: linear-gradient(110deg, var(--teal) 8%, var(--teal-2) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h1 .grad { background: linear-gradient(110deg, var(--teal-2) 0%, var(--sky) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-grid { display:grid; grid-template-columns:1.02fr 0.98fr; gap:48px; align-items:center; }
+  @media (max-width:940px){ .hero-grid{ grid-template-columns:1fr; gap:36px; } }
+  .hero-grid .browser { margin-top:0; }
+  .hero-tag .dot { background: var(--sky); box-shadow: 0 0 0 3px rgba(56,189,248,0.22); }
+  a.chip:hover { border-color: var(--sky); background: rgba(56,189,248,0.14); }
+  .constel { position:absolute; top:-40px; right:-120px; width:640px; height:620px; opacity:0.6; }
+  .constel line { stroke:var(--sky-deep); stroke-width:1; opacity:0.45; }
+  .constel .n { animation:cpulse 3.4s ease-in-out infinite; }
+  @keyframes cpulse { 0%,100%{opacity:0.95;} 50%{opacity:0.35;} }
   .hero p.sub { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 62ch; margin: 0 0 34px; }
   .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
   .worksrow { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
@@ -152,30 +162,41 @@
 <section class="hero">
   <div class="hero-fx">
     <div class="grid-bg"></div>
-    <svg class="radar" viewBox="0 0 720 720" aria-hidden="true">
-      <circle class="ring" cx="360" cy="360" r="120"/><circle class="ring" cx="360" cy="360" r="210"/><circle class="ring" cx="360" cy="360" r="300"/>
-      <line class="ring" x1="60" y1="360" x2="660" y2="360"/><line class="ring" x1="360" y1="60" x2="360" y2="660"/>
-      <g class="sweep"><path d="M360 360 L360 60 A300 300 0 0 1 620 210 Z" fill="url(#sw)"/></g>
-      <defs><radialGradient id="sw" cx="360" cy="360" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00928f" stop-opacity="0.28"/><stop offset="1" stop-color="#00928f" stop-opacity="0"/></radialGradient></defs>
-      <circle class="node" cx="470" cy="250" r="3"/><circle class="node" cx="280" cy="300" r="3" style="animation-delay:1s"/><circle class="node" cx="440" cy="470" r="3" style="animation-delay:2s"/><circle class="node" cx="250" cy="470" r="3" style="animation-delay:0.5s"/>
+    <svg class="constel" viewBox="0 0 640 620" aria-hidden="true">
+      <line x1="120" y1="110" x2="300" y2="180"/><line x1="300" y1="180" x2="470" y2="120"/>
+      <line x1="300" y1="180" x2="360" y2="360"/><line x1="360" y1="360" x2="180" y2="420"/>
+      <line x1="360" y1="360" x2="540" y2="400"/><line x1="470" y1="120" x2="540" y2="400"/>
+      <line x1="180" y1="420" x2="260" y2="560"/><line x1="540" y1="400" x2="460" y2="540"/>
+      <circle class="n" cx="120" cy="110" r="4" fill="#3fd9d0"/>
+      <circle class="n" cx="300" cy="180" r="5" fill="#38bdf8" style="animation-delay:.6s"/>
+      <circle class="n" cx="470" cy="120" r="4" fill="#3fd9d0" style="animation-delay:1.2s"/>
+      <circle class="n" cx="360" cy="360" r="6" fill="#38bdf8" style="animation-delay:.3s"/>
+      <circle class="n" cx="180" cy="420" r="4" fill="#3fd9d0" style="animation-delay:1.8s"/>
+      <circle class="n" cx="540" cy="400" r="5" fill="#38bdf8" style="animation-delay:.9s"/>
+      <circle class="n" cx="260" cy="560" r="4" fill="#3fd9d0" style="animation-delay:2.1s"/>
+      <circle class="n" cx="460" cy="540" r="4" fill="#38bdf8" style="animation-delay:1.5s"/>
     </svg>
   </div>
   <div class="wrap">
-    <div class="hero-tag"><span class="dot"></span> Open source · self-hosted · React + Flask</div>
-    <h1>Onboard your TAK fleet, <span class="grad">without the manual cert dance.</span></h1>
-    <p class="sub">The OpenTAK Onboarding Portal is a self-service front door to your TAK server. Operators register through a secure link, enroll their device by QR, pick a callsign and pull their data package — while admins approve, expire and clean up accounts from one console. Works with <strong>OpenTAK Server</strong> and <strong>FT-TAK</strong>.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
-      <a class="btn btn-ghost" href="#start">One-line install &rarr;</a>
-    </div>
-    <div class="worksrow">
-      <span class="lbl">Works with</span>
-      <a class="chip" href="https://opentakserver.io/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> OpenTAK Server <span class="arr">&rarr;</span></a>
-      <a class="chip" href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> FT-TAK <span class="arr">&rarr;</span></a>
-    </div>
-    <div class="browser reveal">
-      <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">https://portal.yourdomain.net</span></div>
-      <img src="assets/home.png" width="1500" height="844" alt="OpenTAK Onboarding Portal home screen" loading="eager" />
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-tag"><span class="dot"></span> Open source · self-hosted · React + Flask</div>
+        <h1>Onboard your TAK fleet, <span class="grad">without the manual cert dance.</span></h1>
+        <p class="sub">The OpenTAK Onboarding Portal is a self-service front door to your TAK server. Operators register through a secure link, enroll their device by QR, pick a callsign and pull their data package — while admins approve, expire and clean up accounts from one console. Works with <strong>OpenTAK Server</strong> and <strong>FT-TAK</strong>.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+          <a class="btn btn-ghost" href="#start">One-line install &rarr;</a>
+        </div>
+        <div class="worksrow">
+          <span class="lbl">Works with</span>
+          <a class="chip" href="https://opentakserver.io/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> OpenTAK Server <span class="arr">&rarr;</span></a>
+          <a class="chip" href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> FT-TAK <span class="arr">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="browser reveal">
+        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">https://portal.yourdomain.net</span></div>
+        <img src="assets/registration.png" width="1500" height="844" alt="OpenTAK Onboarding Portal registration screen" loading="eager" />
+      </div>
     </div>
   </div>
 </section>
