@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — OpenTAK Onboarding Portal</title>
+<meta name="description" content="Get in touch about the OpenTAK Onboarding Portal — email info@frosttechnologies.eu for general and commercial contact, or open a GitHub issue for bugs and feature requests." />
+<meta name="theme-color" content="#071210" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071210'/%3E%3Cpath d='M16 6 L26 24 L6 24 Z' fill='none' stroke='%2300928f' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='18' r='3.2' fill='%2300928f'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #071210; --bg-2: #0b1a18; --bg-3: #0f2421; --line: #15302c; --line-2: #1f453f;
+    --text: #e9f3f1; --muted: #8faba6; --muted-2: #5f7d78;
+    --teal: #00928f; --teal-bright: #1fc1b9; --teal-2: #3fd9d0; --teal-deep: #00726f;
+    --sky: #38bdf8; --sky-deep: #0e7490;
+    --radius: 14px; --maxw: 1200px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } }
+  body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h3, h5 { font-family: 'Bitter', Georgia, serif; font-weight: 600; line-height: 1.14; letter-spacing: -0.01em; }
+  a { color: var(--teal-bright); text-decoration: none; } a:hover { color: var(--teal-2); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:9px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal-bright); margin: 0 0 14px; }
+  .eyebrow::before { content:''; width:22px; height:2px; background:linear-gradient(90deg,var(--teal),transparent); }
+  header.nav { position: sticky; top: 0; z-index: 50; background: rgba(7,18,16,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color 0.3s var(--ease); }
+  header.nav.scrolled { border-bottom-color: var(--line); }
+  .nav-inner { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: 'Bitter', serif; font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: 0.01em; }
+  .brand:hover { color: var(--text); } .brand .tk { color: var(--teal-bright); }
+  .nav-links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 15px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); } .nav-links a[aria-current] { color: var(--text); }
+  .nav-links .ghl { display: inline-flex; align-items: center; gap: 7px; }
+  @media (max-width: 920px) { .nav-links a:not(.btn):not(.ghl) { display: none; } }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent; cursor: pointer; transition: all 0.2s var(--ease); font-family: inherit; white-space: nowrap; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal-bright); background: rgba(0, 146, 143, 0.08); }
+  .btn-sm { padding: 8px 15px; font-size: 14px; }
+  .hero { padding: 84px 0 56px; position: relative; overflow: hidden; }
+  .hero-fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero-fx::before { content:''; position:absolute; inset:0; background: radial-gradient(900px 560px at 74% -6%, rgba(0,146,143,0.22), transparent 60%), radial-gradient(760px 520px at 4% 10%, rgba(0,146,143,0.12), transparent 62%); }
+  .grid-bg { position: absolute; inset: 0; z-index: -1; opacity: 0.45; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 28%, transparent 76%); -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 28%, transparent 76%); }
+  .constel { position:absolute; top:-40px; right:-120px; width:640px; height:620px; opacity:0.6; }
+  .constel line { stroke:var(--sky-deep); stroke-width:1; opacity:0.45; }
+  .constel .n { animation:cpulse 3.4s ease-in-out infinite; }
+  @keyframes cpulse { 0%,100%{opacity:0.95;} 50%{opacity:0.35;} }
+  .hero h1 { font-size: clamp(34px, 5.5vw, 58px); font-weight: 700; margin: 0 0 18px; max-width: 18ch; }
+  .hero h1 .grad { background: linear-gradient(110deg, var(--teal-2) 0%, var(--sky) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 58ch; margin: 0; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 24px 0 100px; }
+  @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; } }
+  .card { position: relative; display: block; color: inherit; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; overflow: hidden; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--teal),transparent 70%); opacity:0; transition:opacity .25s; }
+  .card:hover { color: inherit; border-color: var(--teal-deep); transform: translateY(-4px); box-shadow: 0 18px 50px -24px rgba(0,146,143,0.5); } .card:hover::before { opacity:1; }
+  .card .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(0,146,143,0.22), rgba(0,146,143,0.06)); border: 1px solid rgba(0, 146, 143, 0.35); margin-bottom: 18px; color: var(--teal-2); }
+  .card h3 { font-size: 18px; margin: 0 0 8px; color: var(--text); } .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .card .go { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13.5px; color: var(--teal-bright); } .card:hover .go { color: var(--teal-2); }
+  .card.primary { border-color: var(--teal-deep); background: linear-gradient(180deg, rgba(0,146,143,0.1), var(--bg-2)); }
+  footer { border-top: 1px solid var(--line); padding: 52px 0 40px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-start; } .foot .cols { display: flex; gap: 60px; flex-wrap: wrap; }
+  .foot h5 { font-size: 14px; color: var(--text); margin: 0 0 14px; letter-spacing: 0.04em; }
+  .foot a { display: block; color: var(--muted); font-size: 14.5px; margin-bottom: 9px; } .foot a:hover { color: var(--teal-bright); }
+  .foot .legal { font-size: 13px; color: var(--muted-2); margin-top: 28px; width: 100%; border-top: 1px solid var(--line); padding-top: 24px; }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand" aria-label="OpenTAK Onboarding Portal home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0b1a18" stroke="#15302c"/><path d="M16 6 L26 24 L6 24 Z" fill="none" stroke="#00928f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="3" fill="#00928f"/></svg>
+      OpenTAK <span class="tk">Portal</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#compat">Compatibility</a>
+      <a href="index.html#flow">How it works</a>
+      <a href="index.html#start">Install</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn-ghost btn-sm ghl" href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-fx">
+    <div class="grid-bg"></div>
+    <svg class="constel" viewBox="0 0 640 620" aria-hidden="true">
+      <line x1="120" y1="110" x2="300" y2="180"/><line x1="300" y1="180" x2="470" y2="120"/>
+      <line x1="300" y1="180" x2="360" y2="360"/><line x1="360" y1="360" x2="180" y2="420"/>
+      <line x1="360" y1="360" x2="540" y2="400"/><line x1="470" y1="120" x2="540" y2="400"/>
+      <circle class="n" cx="120" cy="110" r="4" fill="#3fd9d0"/>
+      <circle class="n" cx="300" cy="180" r="5" fill="#38bdf8" style="animation-delay:.6s"/>
+      <circle class="n" cx="470" cy="120" r="4" fill="#3fd9d0" style="animation-delay:1.2s"/>
+      <circle class="n" cx="360" cy="360" r="6" fill="#38bdf8" style="animation-delay:.3s"/>
+      <circle class="n" cx="180" cy="420" r="4" fill="#3fd9d0" style="animation-delay:1.8s"/>
+      <circle class="n" cx="540" cy="400" r="5" fill="#38bdf8" style="animation-delay:.9s"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Get in <span class="grad">touch.</span></h1>
+    <p class="sub">Questions about the portal, commercial enquiries, or a bug to report — pick the channel that fits.</p>
+  </div>
+</section>
+
+<div class="wrap contact-grid">
+  <a class="card primary" href="mailto:info@frosttechnologies.eu">
+    <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <h3>Email</h3>
+    <p>General questions and commercial contact — deployments, support and anything that doesn't fit an issue tracker.</p>
+    <span class="go">info@frosttechnologies.eu &rarr;</span>
+  </a>
+  <a class="card" href="https://github.com/mattronix/opentak-onboarding-portal/issues" target="_blank" rel="noopener">
+    <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/></svg></div>
+    <h3>Bugs &amp; feature requests</h3>
+    <p>Found a bug or want a feature? Open an issue on GitHub so it's tracked in the open alongside the code.</p>
+    <span class="go">github.com &rsaquo; issues &rarr;</span>
+  </a>
+  <a class="card" href="https://frosttechnologies.eu" target="_blank" rel="noopener">
+    <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg></div>
+    <h3>Frost Technologies</h3>
+    <p>The portal is developed at Frost Technologies — see the company site for the wider portfolio.</p>
+    <span class="go">frosttechnologies.eu &rarr;</span>
+  </a>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="index.html" class="brand" style="margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0b1a18" stroke="#15302c"/><path d="M16 6 L26 24 L6 24 Z" fill="none" stroke="#00928f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="3" fill="#00928f"/></svg>OpenTAK <span class="tk">Portal</span></a>
+      <p style="max-width:36ch;font-size:14.5px;margin:0;">Open-source self-service onboarding for TAK — compatible with OpenTAK Server and FT-TAK.</p>
+    </div>
+    <div class="cols">
+      <div><h5>Project</h5><a href="https://github.com/mattronix/opentak-onboarding-portal" target="_blank" rel="noopener">GitHub repository</a><a href="https://github.com/mattronix/opentak-onboarding-portal#installation" target="_blank" rel="noopener">Installation</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/README_API.md" target="_blank" rel="noopener">API reference</a><a href="contact.html">Contact</a></div>
+      <div><h5>Docs</h5><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/SETTINGS.md" target="_blank" rel="noopener">Settings</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/DOCKER.md" target="_blank" rel="noopener">Docker setup</a><a href="https://github.com/mattronix/opentak-onboarding-portal/blob/main/docs/NGINX_PROXY.md" target="_blank" rel="noopener">Nginx proxy</a></div>
+      <div><h5>TAK servers</h5><a href="https://opentakserver.io/" target="_blank" rel="noopener">OpenTAK Server</a><a href="https://mattronix.github.io/FT-TAK/" target="_blank" rel="noopener">FT-TAK</a><a href="https://github.com/mattronix/FT-TAK" target="_blank" rel="noopener">FT-TAK on GitHub</a></div>
+    </div>
+    <div class="legal">The OpenTAK Onboarding Portal is independent software compatible with OpenTAK Server and FT-TAK. ATAK and TAK are projects of the TAK Product Center; this project is not affiliated with or endorsed by the TAK Product Center or the U.S. Government.</div>
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+</body>
+</html>
