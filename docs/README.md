@@ -2,6 +2,8 @@
 
 Welcome to the documentation for the OpenTAK Onboarding Portal.
 
+The portal provides self-service TAK device onboarding and works with **OpenTAK Server** as well as **FT-TAK**, which exposes the same portal-facing API.
+
 ---
 
 ## For End Users

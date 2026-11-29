@@ -1,6 +1,6 @@
 # OpenTAK Onboarding Portal - Features Overview
 
-A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding, integrated with OpenTAK Server.
+A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding. It integrates with OpenTAK Server and is also compatible with FT-TAK, which exposes the same portal-facing API contract.
 
 ---
 
@@ -12,6 +12,8 @@ A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding
 - **Email verification** - Optional email verification for new accounts
 - **Password recovery** - Forgot password flow with email reset links
 - **JWT-based authentication** - Secure token-based session management
+- **OIDC / SSO login** - Optional single sign-on via an OpenID Connect provider
+- **Magic link login** - Optional passwordless sign-in through an email link, with configurable expiry
 - **Role-based access control** - Granular permissions via roles
 
 ### Profile Management
@@ -32,6 +34,7 @@ A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding
 - **Token expiration** - Configurable time limits for security
 - **Usage limits** - Optional max uses per QR token
 - **Live usage tracking** - See how many times a token has been used
+- **Open in ATAK** - Optional `tak://` deep links that launch ATAK directly to import enrollment, callsign or data package configuration (toggleable per portal)
 
 ### Callsign QR Codes
 
@@ -41,6 +44,8 @@ A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding
 ### Data Packages
 
 - **TAK profile downloads** - Distribute configuration packages to users
+- **Callsign injection** - The user's callsign is injected into their data package on download
+- **Download options** - Configurable options for how packages are built and delivered
 - **Role-based access** - Packages visible based on user's assigned roles
 - **Public packages** - Option to make packages available to all users
 - **Descriptions** - Help users understand what each package contains
@@ -62,6 +67,12 @@ A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding
 - **Role-based visibility** - Channels visible based on user roles
 - **Public channels** - Make channels available to all users
 - **Channel URL validation** - Validates meshtastic:// URLs
+
+### Radio Programming (USB)
+
+- **In-browser programmer** - Program Meshtastic radios over USB directly from the browser (Web Serial), with a guided connect-and-flash flow
+- **Config validation** - Validate a device configuration before applying it
+- **USB MAC learning** - Read a connected radio's MAC address over USB to tie it to a portal record
 
 ---
 
@@ -90,6 +101,24 @@ A comprehensive self-service portal for TAK (Team Awareness Kit) user onboarding
 - **Custom roles** - Create roles with specific permissions
 - **Display names** - Friendly names for roles
 - **Role hierarchies** - Nested permission structures
+
+### Group Management
+
+- **TAK server groups** - Create, edit and delete groups and manage their membership
+- **Meshtastic groups** - Group-based organisation of Meshtastic configuration
+
+### Registration Approvals
+
+- **Pending registrations** - Review self-service registrations before they are provisioned
+- **Admin approval** - Approve or reject new accounts, with email notifications
+
+### Announcements
+
+- **Portal announcements** - Publish notices that are surfaced to users in the app
+
+### API Keys
+
+- **Programmatic access** - Issue API keys for scripted or headless access to the REST API
 
 ### Settings & Branding
 
@@ -128,6 +157,16 @@ Configure enrollment QR code behavior:
 
 ---
 
+## Kiosk Mode
+
+A shared on-site device can run the portal in kiosk mode to onboard operators in person:
+
+- **Kiosk enrollment sessions** - The kiosk displays a QR/URL that an operator's phone uses to authenticate
+- **Session polling & expiry** - Short-lived sessions that expire automatically
+- **Kiosk-specific settings** - Dedicated options (e.g. USB learning) tuned for unattended/shared use
+
+---
+
 ## OpenTAK Server Integration
 
 ### Automatic Sync
@@ -146,6 +185,8 @@ Full integration with OTS API endpoints:
 - QR string generation
 - Meshtastic channel management
 - Data package management
+
+> **FT-TAK compatibility:** FT-TAK exposes the same portal-facing API contract, so the portal can point at an FT-TAK server instead of OpenTAK Server and the same provisioning, enrollment and sync flows apply.
 
 ---
 
@@ -197,6 +238,11 @@ Full integration with OTS API endpoints:
 - Keyboard navigation
 - Screen reader friendly structure
 
+### Theming & Localization
+
+- **Light / dark theme** - Switchable colour theme
+- **Internationalization** - Interface translations (currently English, German and Dutch)
+
 ---
 
 ## Technical Features
@@ -208,6 +254,7 @@ Full integration with OTS API endpoints:
 - Flask-JWT-Extended authentication
 - Modular blueprint architecture
 - Database migrations (Alembic)
+- SQLite and PostgreSQL database backends
 
 ### Frontend (React)
 
